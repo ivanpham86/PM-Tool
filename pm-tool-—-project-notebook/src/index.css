@@ -1,0 +1,108 @@
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: 'IBM Plex Sans', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+
+  /* Design Tokens - Core */
+  --bg-base: #0D0F14;
+  --bg-surface: #0F1219;
+  --bg-elevated: #131620;
+  --bg-hover: #1A1E2D;
+  --bg-selected: #1F2438;
+
+  --border-subtle: #1E2235;
+  --border-default: #252A3D;
+  --border-strong: #2F3650;
+
+  --source-jira: #378ADD;
+  --source-confluence: #1D9E75;
+  --source-pdf: #EF9F27;
+  --source-audio: #7F77DD;
+  --source-md: #8B92A9;
+
+  --accent-blue: #4F8EF7;
+  --accent-teal: #1D9E75;
+  --accent-purple: #7F77DD;
+  --accent-amber: #EF9F27;
+  --accent-red: #EF4444;
+
+  --text-primary: #E8ECF4;
+  --text-secondary: #8B92A9;
+  --text-tertiary: #4A5168;
+  --text-muted: #2F3650;
+
+  --status-success: #1D9E75;
+  --status-warning: #EF9F27;
+  --status-error: #EF4444;
+  --status-info: #4F8EF7;
+
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 8px;
+
+  /* Tailwind 4 Color Aliases */
+  --color-bg-base: var(--bg-base);
+  --color-bg-surface: var(--bg-surface);
+  --color-bg-elevated: var(--bg-elevated);
+  --color-bg-hover: var(--bg-hover);
+  --color-bg-selected: var(--bg-selected);
+
+  --color-border-subtle: var(--border-subtle);
+  --color-border-strong: var(--border-strong);
+  --color-border-default: var(--border-default);
+
+  --color-accent-blue: var(--accent-blue);
+  --color-accent-teal: var(--accent-teal);
+  --color-accent-purple: var(--accent-purple);
+  --color-accent-amber: var(--accent-amber);
+  --color-accent-red: var(--accent-red);
+
+  --color-text-primary: var(--text-primary);
+  --color-text-secondary: var(--text-secondary);
+  --color-text-tertiary: var(--text-tertiary);
+  --color-text-muted: var(--text-muted);
+
+  --color-source-jira: var(--source-jira);
+  --color-source-confluence: var(--source-confluence);
+  --color-source-pdf: var(--source-pdf);
+  --color-source-audio: var(--source-audio);
+  --color-source-md: var(--source-md);
+}
+
+@layer base {
+  body {
+    @apply bg-bg-base text-text-primary font-sans antialiased;
+    font-size: 13px;
+  }
+}
+
+@keyframes shimmer {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(100%); }
+}
+
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Scrollbar integration */
+::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border-default);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--border-strong);
+}
